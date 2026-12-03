@@ -2,7 +2,7 @@
 
 Personal portfolio for **Shaunak Chattopadhyay** -- Senior Product Security & AppSec Engineer.
 
-**Live:** [sha25.github.io](https://sha25.github.io)
+**Live:** [sha25x.github.io](https://sha25x.github.io)
 
 ## Stack
 
