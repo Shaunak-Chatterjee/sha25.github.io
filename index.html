@@ -1,1 +1,1312 @@
-<h1> HEllo </h1>
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'unsafe-inline'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Shaunak Chattopadhyay - Senior Product Security & AppSec Engineer | AI/LLM Security | IoT Security | DevSecOps | CVE-2025-56762 | Black Hat India 2026 Speaker">
+    <meta name="keywords" content="Product Security, AppSec, DevSecOps, AI Security, IoT Security, Penetration Testing, Red Teaming, CVE Research">
+    <meta property="og:title" content="Shaunak Chattopadhyay | Security Engineer">
+    <meta property="og:description" content="Senior Product Security & AppSec Engineer. CVE author. Black Hat speaker. Breaking and building secure systems.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sha25.github.io/">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://sha25.github.io/">
+    <title>SC // Shaunak Chattopadhyay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --panel: #0e0820;
+            --surface: #160d2e;
+            --border: #261550;
+            --border-hi: #3d1f80;
+            --text: #cdc4e0;
+            --text-dim: #786aa0;
+            --text-bright: #ece4ff;
+            --white: #f8f4ff;
+            --cyan: #00f0ff;
+            --magenta: #ff00e5;
+            --yellow: #ffe600;
+            --green: #00ff88;
+            --red: #ff2255;
+            --blue: #4488ff;
+            --orange: #ff8800;
+            --purple: #bf5af2;
+            --accent: #bf5af2;
+            --font-mono: 'Fira Code','Consolas',monospace;
+            --font-display: 'Share Tech Mono','Fira Code',monospace;
+            --font-sans: 'Space Grotesk','system-ui',sans-serif;
+            --ease: cubic-bezier(.4,0,.2,1);
+        }
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        @media(prefers-reduced-motion:reduce){
+            html{scroll-behavior:auto}
+            *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+        }
+        body{font-family:var(--font-mono);color:var(--text);line-height:1.6;font-size:14px;min-height:100vh;overflow-x:hidden;background:#04000a}
+
+        /* === AMBIENT GLOW (stronger) === */
+        .bg-grid{
+            position:fixed;inset:0;z-index:-2;pointer-events:none;
+            background:
+                radial-gradient(ellipse 130% 70% at 50% -10%,rgba(100,20,200,0.18),transparent 65%),
+                radial-gradient(ellipse 80% 50% at -10% 50%,rgba(0,180,255,0.08),transparent 60%),
+                radial-gradient(ellipse 80% 50% at 110% 80%,rgba(200,0,120,0.08),transparent 60%);
+        }
+        /* Scanline */
+        body::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.012) 2px,rgba(0,0,0,0.012) 4px)}
+
+        /* Section color zones */
+        section{position:relative;padding:clamp(80px,12vw,140px) 0}
+        section::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.2s ease}
+        section.in-view::before{opacity:1}
+        .hero::before{background:radial-gradient(ellipse 100% 80% at 50% 20%,rgba(80,0,200,0.14),transparent 60%)}
+        #about::before{background:radial-gradient(ellipse 100% 70% at 20% 50%,rgba(0,240,255,0.08),transparent 55%)}
+        #experience::before{background:radial-gradient(ellipse 90% 60% at 70% 30%,rgba(191,90,242,0.10),transparent 50%)}
+        #skills::before{background:radial-gradient(ellipse 100% 60% at 20% 60%,rgba(0,255,136,0.08),transparent 50%)}
+        #projects::before{background:radial-gradient(ellipse 90% 70% at 80% 40%,rgba(255,0,229,0.09),transparent 50%)}
+        #war-stories::before{background:radial-gradient(ellipse 100% 60% at 50% 50%,rgba(255,34,85,0.09),transparent 50%)}
+        #certifications::before{background:radial-gradient(ellipse 90% 60% at 30% 40%,rgba(68,136,255,0.09),transparent 50%)}
+        #education::before{background:radial-gradient(ellipse 80% 60% at 60% 50%,rgba(255,230,0,0.06),transparent 50%)}
+        #achievements::before{background:radial-gradient(ellipse 100% 60% at 40% 40%,rgba(0,240,255,0.06),transparent 50%)}
+        #contact::before{background:radial-gradient(ellipse 100% 80% at 50% 80%,rgba(191,90,242,0.12),transparent 50%)}
+
+        /* Divider glow between sections */
+        section + section::after{
+            content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
+            background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0.15;
+        }
+
+        .skip-link{position:absolute;top:-100%;left:16px;padding:8px 16px;background:var(--cyan);color:#000;font-weight:700;z-index:10000;text-decoration:none;font-family:var(--font-mono);font-size:13px}
+        .skip-link:focus{top:8px}
+        a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+        .container{width:100%;max-width:1100px;margin:0 auto;padding:0 24px}
+
+        /* === NAV === */
+        .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 24px;background:rgba(4,0,10,0.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(38,21,80,0.4);transition:background 0.4s ease}
+        .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+        .nav-brand{font-family:var(--font-display);font-size:22px;color:var(--cyan);text-decoration:none;letter-spacing:4px;text-shadow:0 0 20px rgba(0,240,255,0.3)}
+        .nav-links{display:none;list-style:none}
+        @media(min-width:768px){.nav-links{display:flex}}
+        .nav-links a{color:var(--text-dim);text-decoration:none;font-size:12px;font-family:var(--font-mono);padding:10px 18px;letter-spacing:0.5px;transition:color 0.25s var(--ease);cursor:pointer;position:relative}
+        .nav-links a::after{content:'';position:absolute;bottom:0;left:18px;right:18px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform 0.3s var(--ease);box-shadow:0 0 8px var(--accent)}
+        .nav-links a:hover,.nav-links a:focus{color:var(--white)}
+        .nav-links a:hover::after{transform:scaleX(1)}
+        .menu-toggle{display:flex;flex-direction:column;gap:5px;padding:8px;background:none;border:1px solid var(--border);cursor:pointer}
+        .menu-toggle span{width:20px;height:2px;background:var(--cyan);transition:transform 0.25s var(--ease),opacity 0.25s}
+        .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+        .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+        .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+        @media(min-width:768px){.menu-toggle{display:none}}
+        .nav-mobile{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(4,0,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:16px 24px;flex-direction:column}
+        .nav-mobile.active{display:flex}
+        .nav-mobile a{color:var(--text-dim);text-decoration:none;font-size:14px;padding:12px 0;border-bottom:1px solid rgba(38,21,80,0.3);transition:color 0.25s var(--ease);cursor:pointer}
+        .nav-mobile a:hover{color:var(--cyan)}
+        .nav-mobile a:last-child{border-bottom:none}
+
+        /* === SECTION HEADERS (much bolder) === */
+        .sh{margin-bottom:clamp(40px,8vw,72px)}
+        .sh-label{font-size:12px;color:var(--accent);letter-spacing:4px;font-family:var(--font-mono);margin-bottom:12px;text-transform:uppercase}
+        .sh-label::before{content:'// ';color:var(--green)}
+        .sh-title{font-family:var(--font-sans);font-size:clamp(32px,7vw,60px);font-weight:700;color:var(--white);line-height:1.1;letter-spacing:-0.5px}
+        .sh-title .accent{color:var(--accent);text-shadow:0 0 40px rgba(191,90,242,0.3)}
+
+        /* === HERO === */
+        .hero{min-height:100vh;display:flex;align-items:center;padding:100px 0 80px}
+        .hero-grid{display:grid;grid-template-columns:1fr;gap:48px}
+        @media(min-width:900px){.hero-grid{grid-template-columns:1.2fr 0.8fr;align-items:center}}
+        .hero-name{font-family:var(--font-sans);font-size:clamp(40px,9vw,80px);font-weight:700;color:var(--white);line-height:1.0;letter-spacing:-1px;margin-bottom:12px;min-height:1.1em}
+        .type-cursor{color:var(--accent);animation:blink 0.8s step-end infinite;font-weight:300}
+        @keyframes blink{50%{opacity:0}}
+        .hero-role{font-size:clamp(14px,2vw,18px);color:var(--accent);margin-bottom:12px;letter-spacing:1px;font-family:var(--font-mono)}
+        .hero-statement{font-family:var(--font-sans);font-size:clamp(20px,3.5vw,32px);font-weight:600;color:var(--white);line-height:1.3;margin-bottom:32px;opacity:0;transform:translateY(20px);animation:fadeUp 0.8s 2.5s var(--ease) forwards}
+        .hero-sub{color:var(--text-dim);font-size:clamp(14px,2vw,20px);font-weight:400}
+        @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+        .hero-domains{margin-bottom:40px;line-height:2.4;opacity:0;animation:fadeUp 0.6s 3s var(--ease) forwards}
+        .hero-domains span{display:inline-block;padding:5px 16px;border:1px solid var(--border);font-size:12px;color:var(--text-dim);margin:3px 6px 3px 0;transition:all 0.3s var(--ease)}
+        .hero-domains span:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(191,90,242,0.15)}
+        .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-bottom:40px;opacity:0;animation:fadeUp 0.6s 3.3s var(--ease) forwards}
+        @media(max-width:600px){.stats-row{grid-template-columns:repeat(2,1fr)}}
+        .stat-block{padding:22px 12px;text-align:center;background:rgba(14,8,32,0.6);border:1px solid var(--border);transition:all 0.3s var(--ease)}
+        .stat-block:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(191,90,242,0.1)}
+        .stat-block:nth-child(1){border-top:3px solid var(--cyan)}
+        .stat-block:nth-child(2){border-top:3px solid var(--red)}
+        .stat-block:nth-child(3){border-top:3px solid var(--yellow)}
+        .stat-block:nth-child(4){border-top:3px solid var(--green)}
+        .stat-num{font-family:var(--font-sans);font-size:36px;font-weight:700;color:var(--white);line-height:1}
+        .stat-lbl{font-size:10px;color:var(--text-dim);letter-spacing:2px;margin-top:8px;font-family:var(--font-mono)}
+        .hero-actions{display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.6s 3.6s var(--ease) forwards}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;font-family:var(--font-mono);font-size:13px;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:all 0.3s var(--ease)}
+        .btn-primary{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600;box-shadow:0 0 20px rgba(191,90,242,0.2)}
+        .btn-primary:hover{background:transparent;color:var(--accent);box-shadow:0 0 30px rgba(191,90,242,0.3)}
+        .btn-ghost{background:transparent;color:var(--text)}
+        .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+        /* Terminal (glowing) */
+        .terminal{background:rgba(14,8,32,0.8);border:1px solid var(--border);overflow:hidden;box-shadow:0 0 40px rgba(191,90,242,0.08);opacity:0;animation:fadeUp 0.8s 1s var(--ease) forwards}
+        .terminal-bar{display:flex;align-items:center;gap:8px;padding:12px 18px;background:rgba(14,8,32,0.9);border-bottom:1px solid var(--border);font-size:11px;color:var(--text-dim)}
+        .terminal-dot{width:10px;height:10px;border-radius:50%}
+        .terminal-dot.r{background:var(--red)}
+        .terminal-dot.y{background:var(--yellow)}
+        .terminal-dot.g{background:var(--green)}
+        .terminal-title{margin-left:auto;font-family:var(--font-mono)}
+        .terminal-body{padding:18px;font-size:13px;line-height:2;min-height:280px}
+        .t-prompt{color:var(--green)}.t-cmd{color:var(--white)}.t-key{color:var(--magenta)}.t-val{color:var(--yellow)}.t-str{color:var(--orange)}.t-comment{color:var(--text-dim)}.t-err{color:var(--red)}.t-line{display:block;padding:1px 0}
+        .cursor{display:inline-block;width:9px;height:17px;background:var(--accent);vertical-align:text-bottom;animation:blink 0.8s step-end infinite;box-shadow:0 0 8px var(--accent)}
+
+        /* === ABOUT === */
+        .about-grid{display:grid;grid-template-columns:1fr;gap:48px}
+        @media(min-width:900px){.about-grid{grid-template-columns:1.4fr 0.6fr}}
+        .about-text p{font-size:15px;line-height:2;margin-bottom:24px;color:var(--text)}
+        .about-text p strong{color:var(--white)}
+        .about-text p:first-of-type{color:var(--text-bright);font-size:17px}
+        .about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:3px;align-content:start}
+        .hl-block{padding:28px 16px;border:1px solid var(--border);text-align:center;background:rgba(14,8,32,0.5);transition:all 0.3s var(--ease)}
+        .hl-block:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(191,90,242,0.08)}
+        .hl-num{font-family:var(--font-sans);font-size:32px;font-weight:700;color:var(--white)}
+        .hl-label{font-size:10px;color:var(--text-dim);letter-spacing:2px;margin-top:8px;font-family:var(--font-mono)}
+
+        /* === EXPERIENCE === */
+        .timeline{position:relative;padding-left:28px}
+        .timeline::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--cyan),var(--accent),var(--magenta),var(--red),var(--orange),var(--text-dim));box-shadow:0 0 10px rgba(191,90,242,0.2)}
+        .tl-item{position:relative;padding-left:40px;padding-bottom:48px}
+        .tl-item:last-child{padding-bottom:0}
+        .tl-dot{position:absolute;left:-23px;top:8px;width:12px;height:12px;border-radius:50%;z-index:1;box-shadow:0 0 16px currentColor}
+        .tl-item:nth-child(1) .tl-dot{background:var(--cyan);color:var(--cyan)}
+        .tl-item:nth-child(2) .tl-dot{background:var(--yellow);color:var(--yellow)}
+        .tl-item:nth-child(3) .tl-dot{background:var(--accent);color:var(--accent)}
+        .tl-item:nth-child(4) .tl-dot{background:var(--green);color:var(--green)}
+        .tl-item:nth-child(5) .tl-dot{background:var(--orange);color:var(--orange)}
+        .tl-item:nth-child(6) .tl-dot{background:var(--blue);color:var(--blue)}
+        .tl-item:nth-child(7) .tl-dot{background:var(--red);color:var(--red)}
+        .tl-item:nth-child(8) .tl-dot{background:var(--text-dim);color:var(--text-dim)}
+        .tl-card{border:1px solid var(--border);padding:32px;background:rgba(14,8,32,0.4);transition:all 0.4s var(--ease)}
+        .tl-card:hover{border-color:var(--border-hi);transform:translateX(6px);box-shadow:-6px 0 20px rgba(191,90,242,0.06)}
+        .tl-head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-bottom:16px}
+        .tl-role{font-size:17px;font-weight:700;color:var(--white);font-family:var(--font-sans)}
+        .tl-company{color:var(--accent);font-weight:500;font-size:15px}
+        .tl-period{font-size:11px;color:var(--text-dim);margin-left:auto;font-family:var(--font-mono)}
+        .tl-loc{font-size:11px;color:var(--text-dim)}
+        .tl-desc{color:var(--text);font-size:14px;line-height:1.9;margin-bottom:16px}
+        .tl-list{list-style:none;display:grid;gap:12px}
+        .tl-list li{position:relative;padding-left:24px;color:var(--text);font-size:13px;line-height:1.9}
+        .tl-list li::before{content:'>';position:absolute;left:0;color:var(--green);font-weight:bold}
+        .tl-list li strong{color:var(--white)}
+        .tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+        .tag{padding:4px 14px;border:1px solid var(--border);font-size:10px;color:var(--text-dim);letter-spacing:0.5px;transition:all 0.25s var(--ease)}
+        .tag:hover{border-color:var(--accent);color:var(--accent)}
+        .tl-stories{margin-top:20px;padding-top:20px;border-top:1px solid rgba(38,21,80,0.4)}
+        .tl-stories-label{font-size:10px;color:var(--text-dim);letter-spacing:2px;margin-bottom:8px;display:block}
+        .tl-stories-label::before{content:'// ';color:var(--magenta)}
+        .tl-story-link{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--border);font-size:11px;color:var(--magenta);text-decoration:none;margin:0 4px 4px 0;transition:all 0.25s var(--ease);cursor:pointer}
+        .tl-story-link:hover{border-color:var(--magenta);background:rgba(255,0,229,0.08);transform:translateY(-1px)}
+        .tl-story-link .role-tag{color:var(--text-dim);font-size:10px}
+
+        /* === SKILLS === */
+        .skills-bento{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+        @media(min-width:768px){.skills-bento{grid-template-columns:repeat(4,1fr)}}
+        .sk-block{border:1px solid var(--border);padding:28px;background:rgba(14,8,32,0.4);transition:all 0.3s var(--ease)}
+        .sk-block:hover{border-color:var(--border-hi);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+        @media(min-width:768px){.sk-block:nth-child(1){grid-column:span 2}.sk-block:nth-child(2){grid-column:span 2}}
+        .sk-block:nth-child(1){border-top:3px solid var(--cyan)}
+        .sk-block:nth-child(2){border-top:3px solid var(--yellow)}
+        .sk-block:nth-child(3){border-top:3px solid var(--green)}
+        .sk-block:nth-child(4){border-top:3px solid var(--orange)}
+        .sk-block:nth-child(5){border-top:3px solid var(--magenta)}
+        .sk-title{font-size:15px;font-weight:700;color:var(--white);margin-bottom:18px;letter-spacing:0.3px;font-family:var(--font-sans)}
+        .sk-title::before{content:'# ';color:var(--text-dim);font-family:var(--font-mono);font-weight:400}
+        .sk-tags{display:flex;flex-wrap:wrap;gap:6px}
+        .sk-tag{padding:5px 14px;background:rgba(14,8,32,0.6);border:1px solid var(--border);font-size:11px;color:var(--text);transition:all 0.25s var(--ease)}
+        .sk-tag:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+        /* === PROJECTS === */
+        .projects-grid{display:grid;grid-template-columns:1fr;gap:3px}
+        @media(min-width:768px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+        @media(min-width:1024px){.projects-grid{grid-template-columns:repeat(3,1fr)}}
+        .p-card{border:1px solid var(--border);padding:32px;background:rgba(14,8,32,0.4);display:flex;flex-direction:column;transition:all 0.3s var(--ease)}
+        .p-card:hover{border-color:var(--border-hi);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.3)}
+        .p-badge{display:inline-block;padding:4px 14px;font-size:10px;font-weight:600;letter-spacing:1px;margin-bottom:18px;width:fit-content}
+        .p-badge.cve{border-left:3px solid var(--red);color:var(--red);background:rgba(255,34,85,0.06)}
+        .p-badge.talk{border-left:3px solid var(--accent);color:var(--accent);background:rgba(191,90,242,0.06)}
+        .p-badge.research{border-left:3px solid var(--cyan);color:var(--cyan);background:rgba(0,240,255,0.06)}
+        .p-badge.publication{border-left:3px solid var(--yellow);color:var(--yellow);background:rgba(255,230,0,0.06)}
+        .p-title{font-size:16px;font-weight:700;color:var(--white);margin-bottom:12px;font-family:var(--font-sans)}
+        .p-desc{color:var(--text);font-size:13px;line-height:1.9;flex:1;margin-bottom:18px}
+        .p-link{font-size:12px;color:var(--accent);text-decoration:none;cursor:pointer;transition:color 0.25s var(--ease)}
+        .p-link:hover{color:var(--white)}
+        .p-link::before{content:'> ';color:var(--green)}
+
+        /* === WAR STORIES === */
+        .stories-list{display:flex;flex-direction:column;gap:3px}
+        .story-card{border:1px solid var(--border);background:rgba(14,8,32,0.4);overflow:hidden;transition:all 0.3s var(--ease)}
+        .story-card:hover{border-color:var(--border-hi)}
+        .story-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:32px;cursor:pointer}
+        .story-meta{flex:1;min-width:0}
+        .story-badge{display:inline-block;padding:4px 14px;font-size:10px;font-weight:600;letter-spacing:1.5px;margin-bottom:12px}
+        .story-badge.red-team{border-left:3px solid var(--red);color:var(--red);background:rgba(255,34,85,0.08)}
+        .story-badge.ai-security{border-left:3px solid var(--magenta);color:var(--magenta);background:rgba(255,0,229,0.08)}
+        .story-badge.cve{border-left:3px solid var(--yellow);color:var(--yellow);background:rgba(255,230,0,0.08)}
+        .story-badge.talk{border-left:3px solid var(--cyan);color:var(--cyan);background:rgba(0,240,255,0.08)}
+        .story-badge.open-source{border-left:3px solid var(--green);color:var(--green);background:rgba(0,255,136,0.08)}
+        .story-title{font-size:20px;font-weight:700;color:var(--white);margin-bottom:8px;font-family:var(--font-sans);transition:color 0.25s var(--ease)}
+        .story-header:hover .story-title{color:var(--accent)}
+        .story-preview{color:var(--text-dim);font-size:13px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .story-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--border);background:none;color:var(--text-dim);cursor:pointer;flex-shrink:0;transition:all 0.25s var(--ease);border-radius:50%}
+        .story-toggle:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 12px rgba(191,90,242,0.15)}
+        .story-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+        .story-toggle svg{width:16px;height:16px;transition:transform 0.3s var(--ease)}
+        .story-content{padding:0 32px 0;max-height:0;overflow:hidden;transition:max-height 0.5s var(--ease),opacity 0.4s ease,padding 0.4s ease;opacity:0}
+        .story-content.open{max-height:3000px;opacity:1;padding-bottom:32px}
+        .story-section{margin-bottom:28px}
+        .story-section:last-child{margin-bottom:0}
+        .story-section-title{font-size:11px;font-weight:600;color:var(--green);letter-spacing:2px;margin-bottom:12px;font-family:var(--font-mono)}
+        .story-section-title::before{content:'// '}
+        .story-narrative{color:var(--text);font-size:14px;line-height:2;margin-bottom:8px}
+        .story-narrative strong{color:var(--white)}
+        .story-narrative code{background:var(--panel);padding:2px 10px;border:1px solid var(--border);font-size:12px;color:var(--cyan)}
+        .story-quote{margin:20px 0;padding:24px 28px;border-left:3px solid var(--accent);background:rgba(191,90,242,0.04)}
+        .story-quote blockquote{margin:0;color:var(--text-bright);font-size:15px;line-height:1.9;font-style:italic}
+        .story-quote strong{font-style:normal;color:var(--accent)}
+        .story-steps{margin:16px 0;padding-left:24px;font-size:14px;line-height:2;color:var(--text)}
+        .story-steps li{margin-bottom:10px}
+        .story-steps li::marker{color:var(--accent);font-weight:bold}
+        .story-steps li strong{color:var(--white)}
+        .story-steps code{background:var(--panel);padding:2px 10px;border:1px solid var(--border);font-size:12px;color:var(--cyan)}
+        .story-outcome{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+        .stat-pill{padding:6px 16px;border:1px solid var(--border);font-size:11px;color:var(--text);transition:all 0.25s var(--ease)}
+        .stat-pill:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+        .stat-pill strong{color:var(--white)}
+        .story-lesson{margin-top:24px;padding-top:24px;border-top:1px solid rgba(38,21,80,0.4);color:var(--text-dim);font-size:14px;font-style:italic;line-height:1.8}
+        .story-lesson::before{content:'[!] ';color:var(--yellow);font-style:normal;font-weight:600}
+        .story-lesson em{font-style:normal;color:var(--orange)}
+        .story-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:8px 18px;border:1px solid var(--border);font-size:12px;color:var(--accent);text-decoration:none;transition:all 0.25s var(--ease);cursor:pointer}
+        .story-link:hover{border-color:var(--accent);background:rgba(191,90,242,0.08);transform:translateY(-1px)}
+
+        /* === CERTS === */
+        .certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:3px}
+        .cert-block{border:1px solid var(--border);padding:24px 18px;text-align:center;background:rgba(14,8,32,0.4);transition:all 0.3s var(--ease)}
+        .cert-block:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+        .cert-name{font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px;font-family:var(--font-sans)}
+        .cert-issuer{font-size:10px;color:var(--text-dim)}
+        .cert-block:nth-child(7n+1){border-top:2px solid var(--cyan)}
+        .cert-block:nth-child(7n+2){border-top:2px solid var(--yellow)}
+        .cert-block:nth-child(7n+3){border-top:2px solid var(--accent)}
+        .cert-block:nth-child(7n+4){border-top:2px solid var(--green)}
+        .cert-block:nth-child(7n+5){border-top:2px solid var(--red)}
+        .cert-block:nth-child(7n+6){border-top:2px solid var(--blue)}
+        .cert-block:nth-child(7n){border-top:2px solid var(--orange)}
+
+        /* === CONTACT === */
+        .contact-wrap{max-width:640px}
+        .contact-desc{color:var(--text);font-size:16px;line-height:2;margin-bottom:36px}
+        .contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+        .contact-link{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:14px;transition:all 0.3s var(--ease);cursor:pointer}
+        .contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(191,90,242,0.1)}
+        .contact-link svg{width:20px;height:20px}
+        .contact-email{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;background:var(--accent);color:#000;font-weight:600;font-size:15px;text-decoration:none;font-family:var(--font-mono);transition:all 0.3s var(--ease);cursor:pointer;box-shadow:0 0 24px rgba(191,90,242,0.2)}
+        .contact-email:hover{background:var(--white);transform:translateY(-3px);box-shadow:0 8px 30px rgba(191,90,242,0.3)}
+
+        /* === FOOTER === */
+        .footer{padding:40px 0;border-top:1px solid rgba(38,21,80,0.4)}
+        .footer-inner{display:flex;flex-direction:column;align-items:center;gap:24px}
+        .footer-brand{font-family:var(--font-display);font-size:18px;color:var(--accent);letter-spacing:4px;text-shadow:0 0 16px rgba(191,90,242,0.3)}
+        .footer-social{display:flex;gap:6px}
+        .footer-social a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border);color:var(--text-dim);transition:all 0.25s var(--ease)}
+        .footer-social a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+        .footer-social svg{width:16px;height:16px}
+        .footer-copy{font-size:11px;color:var(--text-dim)}
+
+        /* === SCROLL REVEAL === */
+        .reveal{opacity:0;transform:translateY(50px)}
+        .reveal.visible{opacity:1;transform:translateY(0);transition:opacity 0.9s var(--ease),transform 0.9s var(--ease)}
+        .no-js .reveal{opacity:1;transform:none}
+        @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+        /* Stagger children */
+        .reveal.visible .tl-item,.reveal.visible .sk-block,.reveal.visible .p-card,.reveal.visible .story-card,.reveal.visible .cert-block{animation:flowUp 0.7s var(--ease) both}
+        .reveal.visible :nth-child(1){animation-delay:0s}
+        .reveal.visible :nth-child(2){animation-delay:0.07s}
+        .reveal.visible :nth-child(3){animation-delay:0.14s}
+        .reveal.visible :nth-child(4){animation-delay:0.21s}
+        .reveal.visible :nth-child(5){animation-delay:0.28s}
+        .reveal.visible :nth-child(6){animation-delay:0.35s}
+        .reveal.visible :nth-child(7){animation-delay:0.42s}
+        .reveal.visible :nth-child(8){animation-delay:0.49s}
+        @keyframes flowUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+        @media(prefers-reduced-motion:reduce){.reveal.visible .tl-item,.reveal.visible .sk-block,.reveal.visible .p-card,.reveal.visible .story-card,.reveal.visible .cert-block{animation:none}}
+
+        /* === MOBILE HARDENING === */
+        @media(max-width:480px){
+            .container{padding:0 16px}
+            section{padding:clamp(48px,8vw,80px) 0}
+            .sh{margin-bottom:clamp(24px,6vw,40px)}
+            .sh-title{font-size:clamp(24px,7vw,36px)}
+            .hero{padding:80px 0 48px;min-height:auto}
+            .hero-name{font-size:clamp(32px,10vw,48px)}
+            .hero-statement{font-size:clamp(16px,4.5vw,22px);margin-bottom:24px}
+            .hero-sub{font-size:clamp(12px,3vw,16px)}
+            .hero-grid{gap:32px}
+            .hero-actions{flex-direction:column}
+            .hero-actions .btn{width:100%;justify-content:center;padding:16px;min-height:48px}
+            .stats-row{gap:2px}
+            .stat-block{padding:16px 8px}
+            .stat-num{font-size:28px}
+            .terminal-body{padding:12px;font-size:12px;min-height:200px}
+            .timeline{padding-left:16px}
+            .timeline::before{left:2px}
+            .tl-item{padding-left:24px;padding-bottom:32px}
+            .tl-dot{left:-14px;width:10px;height:10px}
+            .tl-card{padding:20px}
+            .tl-role{font-size:15px}
+            .tl-head{flex-direction:column;gap:4px}
+            .tl-period{margin-left:0}
+            .tl-list li{font-size:12px;padding-left:18px}
+            .skills-bento{grid-template-columns:1fr}
+            .projects-grid{grid-template-columns:1fr}
+            .p-card{padding:24px}
+            .story-header{padding:20px;gap:12px}
+            .story-title{font-size:16px}
+            .story-content{padding:0 20px 0}
+            .story-content.open{padding-bottom:20px}
+            .story-narrative{font-size:13px}
+            .story-toggle{width:36px;height:36px;min-width:36px;min-height:36px}
+            .certs-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+            .cert-block{padding:16px 12px}
+            .cert-name{font-size:12px}
+            .contact-links{flex-direction:column}
+            .contact-link{width:100%;justify-content:center;min-height:48px}
+            .contact-email{width:100%;justify-content:center;min-height:48px}
+            .about-highlights{gap:2px}
+            .hl-block{padding:20px 12px}
+            .hl-num{font-size:26px}
+        }
+        @media(max-width:768px){
+            .hero-domains span{padding:6px 14px;font-size:11px;min-height:36px;display:inline-flex;align-items:center}
+            .tag{padding:6px 14px;min-height:36px;display:inline-flex;align-items:center}
+            .sk-tag{padding:6px 14px;min-height:36px;display:inline-flex;align-items:center}
+            .stat-pill{padding:8px 14px;min-height:36px;display:inline-flex;align-items:center}
+            .tl-story-link{padding:8px 14px;min-height:36px;display:inline-flex;align-items:center}
+            .story-badge{padding:6px 14px}
+            .footer-social a{width:48px;height:48px}
+        }
+    </style>
+</head>
+<body>
+﻿
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <div class="bg-grid"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a href="#" class="nav-brand" aria-label="Home">SC://</a>
+            <ul class="nav-links" role="menubar">
+                <li role="none"><a href="#about" role="menuitem">about</a></li>
+                <li role="none"><a href="#experience" role="menuitem">experience</a></li>
+                <li role="none"><a href="#skills" role="menuitem">skills</a></li>
+                <li role="none"><a href="#projects" role="menuitem">research</a></li>
+                <li role="none"><a href="#war-stories" role="menuitem">war_stories</a></li>
+                <li role="none"><a href="#certifications" role="menuitem">certs</a></li>
+                <li role="none"><a href="#contact" role="menuitem">contact</a></li>
+            </ul>
+            <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="nav-mobile" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+            <a href="#about">about</a>
+            <a href="#experience">experience</a>
+            <a href="#skills">skills</a>
+            <a href="#projects">research</a>
+            <a href="#war-stories">war_stories</a>
+            <a href="#certifications">certs</a>
+            <a href="#contact">contact</a>
+        </div>
+    </nav>
+
+    <main id="main">
+        <!-- HERO -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-info">
+                        <h1 class="hero-name" id="hero-title"><span id="type-target"></span><span class="type-cursor">_</span></h1>
+                        <p class="hero-role">Senior Product Security & AppSec Engineer</p>
+                        <p class="hero-statement">I break things that shouldn't break.<br><span class="hero-sub">Then I make sure nobody else can.</span></p>
+                        <div class="hero-domains">
+                            <span>AI/LLM Security</span>
+                            <span>IoT/Embedded</span>
+                            <span>DevSecOps</span>
+                            <span>Penetration Testing</span>
+                            <span>Red Teaming</span>
+                        </div>
+                        <div class="stats-row">
+                            <div class="stat-block">
+                                <div class="stat-num" data-target="5" data-suffix="+">0</div>
+                                <div class="stat-lbl">YEARS</div>
+                            </div>
+                            <div class="stat-block">
+                                <div class="stat-num" data-target="1" data-suffix="">0</div>
+                                <div class="stat-lbl">CVE</div>
+                            </div>
+                            <div class="stat-block">
+                                <div class="stat-num" data-target="13" data-suffix="+">0</div>
+                                <div class="stat-lbl">CERTS</div>
+                            </div>
+                            <div class="stat-block">
+                                <div class="stat-num" data-target="100" data-suffix="+">0</div>
+                                <div class="stat-lbl">ASSESSMENTS</div>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <a href="#contact" class="btn btn-primary">contact</a>
+                            <a href="https://github.com/saihnt-lab" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">github</a>
+                            <a href="https://saihnt-lab.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">blog</a>
+                        </div>
+                    </div>
+                    <div class="terminal">
+                        <div class="terminal-bar">
+                            <div class="terminal-dot r"></div>
+                            <div class="terminal-dot y"></div>
+                            <div class="terminal-dot g"></div>
+                            <span class="terminal-title">security_audit.py</span>
+                        </div>
+                        <div class="terminal-body">
+                            <span class="t-line"><span class="t-key">class</span> <span class="t-val">SecurityAuditor</span>:</span>
+                            <span class="t-line">    <span class="t-comment"># AI-assisted code review</span></span>
+                            <span class="t-line">    <span class="t-key">def</span> <span class="t-val">scan_llm_prompts</span>(<span class="t-str">self</span>, <span class="t-str">code</span>):</span>
+                            <span class="t-line">        <span class="t-key">return</span> <span class="t-str">taint_analysis</span>(code)</span>
+                            <span class="t-line"></span>
+                            <span class="t-line">    <span class="t-key">def</span> <span class="t-val">harden_iot_firmware</span>(<span class="t-str">self</span>, <span class="t-str">binary</span>):</span>
+                            <span class="t-line">        <span class="t-key">return</span> <span class="t-str">fuzz</span>(binary) + <span class="t-str">static_analysis</span>(binary)</span>
+                            <span class="t-line"></span>
+                            <span class="t-line">    <span class="t-key">def</span> <span class="t-val">red_team_ot</span>(<span class="t-str">self</span>, <span class="t-str">target</span>):</span>
+                            <span class="t-line">        <span class="t-key">return</span> <span class="t-str">exploit_chain</span>(osint, phishing, mfa_bypass)</span>
+                            <span class="t-line"></span>
+                            <span class="t-line">    <span class="t-comment"># CVE-2025-56762 | Black Hat 2026</span></span>
+                            <span class="t-line">    <span class="t-err"># "Killing the 91% Noise"</span></span>
+                            <span class="t-line"><span class="t-prompt">$</span> <span class="cursor"></span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="about reveal" aria-labelledby="about-title">
+            <div class="container">
+                <div class="sh">
+                    <div class="sh-label">about</div>
+                    <h2 class="sh-title" id="about-title">Security Engineer <span class="accent">by Practice</span></h2>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>
+                            I'm a Senior Product Security & AppSec Engineer with <strong>5+ years of experience</strong> 
+                            helping engineering teams ship secure software without slowing down velocity. 
+                            I specialize in shifting security left, embedding security-by-design into the SDLC, 
+                            and building scalable, developer-first security automation.
+                        </p>
+                        <p>
+                            Currently at <strong>Enphase Energy</strong>, I design security platforms across cloud-native 
+                            and embedded ecosystems. My recent work focuses on <strong>Logos</strong> (Black Hat India 2026) -- 
+                            a cascaded neuro-symbolic pipeline: deterministic symbolic gates (regex/AST) bound search to O(K) candidates; <strong>topology-aware call-graph slices</strong> condition a bounded neural oracle to prove reachability/exploitability; cyber-physical taint boundaries (CAN, BLE GATT, UART ISRs, OCPP) modeled as first-class surfaces; mathematical CVSS 3.1 grounding from categorical vectors -- plus 
+                            <strong>AI-assisted secure code review</strong> (VS Code Extension) and <strong>Jira automation</strong>.
+                        </p>
+                        <p>
+                            My engineering approach is grounded in hands-on offensive security. I have executed <strong>100+ security assessments</strong> 
+                            across web, API, mobile, cloud, and IoT/embedded systems -- focusing on injection flaws, RCE, 
+                            authentication bypasses, and architecture reviews -- to build controls that hold up against real-world attack paths.
+                        </p>
+                        <p>
+                            I'm an <strong>independent CVE author (CVE-2025-56762)</strong> and <strong>Black Hat India 2026 speaker</strong>, 
+                            presenting on AI-native static analysis. Across Enphase Energy, KPMG India, TCS, and Payatu, 
+                            I've built DevSecOps and compliance-aligned workflows integrating SAST, SCA, DAST, threat modeling, 
+                            and automated Jira remediation -- significantly reducing manual security triage while accelerating fix turnaround.
+                        </p>
+                    </div>
+                    <div class="about-highlights">
+                        <div class="hl-block"><div class="hl-num" data-target="5" data-suffix="+">0</div><div class="hl-label">YEARS EXP</div></div>
+                        <div class="hl-block"><div class="hl-num" data-target="1" data-suffix="">0</div><div class="hl-label">CVE</div></div>
+                        <div class="hl-block"><div class="hl-num" data-target="13" data-suffix="+">0</div><div class="hl-label">CERTS</div></div>
+                        <div class="hl-block"><div class="hl-num" data-target="100" data-suffix="+">0</div><div class="hl-label">ASSESSMENTS</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" class="reveal" aria-labelledby="exp-title">
+            <div class="container">
+                <div class="sh">
+                    <div class="sh-label">experience</div>
+                    <h2 class="sh-title" id="exp-title">Where I've <span class="accent">Made Impact</span></h2>
+                </div>
+                <div class="timeline">
+                    <!-- Enphase -->
+                    <article class="tl-item">
+                        <div class="tl-dot" aria-hidden="true"></div>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <span class="tl-role">Senior Engineer -- Product & AI Security</span>
+                                <span class="tl-company">Enphase Energy</span>
+                                <span class="tl-period">Nov 2025 -- Present</span>
+                                <span class="tl-loc">Bengaluru (Hybrid)</span>
+                            </div>
+                            <p class="tl-desc">Designing security platforms across cloud-native and embedded ecosystems for solar energy systems. Building developer-centric security tooling and automated CI/CD security gates.</p>
+                            <ul class="tl-list">
+                                <li>Architected <strong>Logos</strong>: a cascaded neuro-symbolic pipeline -- deterministic symbolic gates (regex/AST) bound search to O(K) candidates; <strong>topology-aware call-graph slices</strong> condition a bounded neural oracle to prove reachability/exploitability; cyber-physical taint boundaries (CAN, BLE GATT, UART ISRs, OCPP) modeled as first-class surfaces; mathematical CVSS 3.1 grounding from categorical vectors</li>
+                                <li>Engineered <strong>full-stack Jira automation</strong> to streamline vulnerability triage and reduce manual tracking overhead</li>
+                                <li>Led <strong>DevSecOps initiatives</strong> embedding scalable security controls (SAST, SCA, secrets, API changes) into CI/CD pipelines across hundreds of microservices</li>
+                                <li>Fixed critical security bugs in <strong>IoT gateway software</strong> (C, C++, Ruby, Lua) across multiple releases; built automated Jenkins security tests; uncovered high-impact flaws pre-release (mobile app RCE, SSO account takeover, CI/CD pipeline injection)</li>
+                                <li>Built automated testing tools (Playwright, Burp Suite) and tested production <strong>AI chatbots</strong>, uncovering login bypasses, unauthorized data access, and AI safety failures</li>
+                                <li><strong>Open-Source & Supply-Chain Security:</strong> Reviewed thousands of third-party library alerts to filter non-exploitable noise; led the company-wide response to a <strong>critical npm supply-chain incident</strong> across hundreds of projects</li>
+                            </ul>
+                            <div class="tl-tags">
+                                <span class="tag">Product Security</span><span class="tag">DevSecOps</span><span class="tag">AI Security</span><span class="tag">IoT Security</span><span class="tag">SAST/SCA</span><span class="tag">CI/CD</span><span class="tag">Agentic AI</span><span class="tag">Supply Chain</span>
+                            </div>
+                            <div class="tl-stories">
+                                <span class="tl-stories-label">war_stories</span>
+                                <a href="#war-stories" class="tl-story-link" data-story="blackhat">Logos / Black Hat 2026 <span class="role-tag">(Enphase Research)</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Payatu -->
+                    <article class="tl-item">
+                        <div class="tl-dot" aria-hidden="true"></div>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <span class="tl-role">Senior Security Consultant</span>
+                                <span class="tl-company">Payatu</span>
+                                <span class="tl-period">Jul 2025 -- Nov 2025</span>
+                                <span class="tl-loc">Bengaluru (Remote)</span>
+                            </div>
+                            <p class="tl-desc">Independent security research and penetration testing for enterprise applications and cloud systems.</p>
+                            <ul class="tl-list">
+                                <li>Independently discovered, responsibly disclosed, and published <strong>CVE-2025-56762</strong> through open-source security research</li>
+                                <li>Performed penetration tests across enterprise web applications and cloud systems, uncovering critical flaws (RCE, SSTI, Stored XSS)</li>
+                                <li>Engineered <strong>real-world CTF challenges</strong> focused on PKI infrastructure, SSRF, and command injection for training and capability demonstration</li>
+                                <li>Guided remediation efforts and built hands-on security labs (web, server, and PKI) for client teams</li>
+                            </ul>
+                            <div class="tl-tags">
+                                <span class="tag">Vulnerability Research</span><span class="tag">Penetration Testing</span><span class="tag">CVE Research</span><span class="tag">CTF Engineering</span><span class="tag">Security Training</span>
+                            </div>
+                            <div class="tl-stories">
+                                <span class="tl-stories-label">war_stories</span>
+                                <a href="#war-stories" class="tl-story-link" data-story="cve">CVE-2025-56762 <span class="role-tag">(Payatu Vuln Research)</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- KPMG Consultant -->
+                    <article class="tl-item">
+                        <div class="tl-dot" aria-hidden="true"></div>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <span class="tl-role">Cyber Security Consultant</span>
+                                <span class="tl-company">KPMG India</span>
+                                <span class="tl-period">Apr 2024 -- Jul 2025</span>
+                                <span class="tl-loc">Bengaluru (Hybrid)</span>
+                            </div>
+                            <p class="tl-desc">Promoted from Associate Consultant. Pioneered AI/LLM security assessments and led critical infrastructure red teaming for global organizations across aviation, fintech, and media.</p>
+                            <ul class="tl-list">
+                                <li><strong>AI/LLM Security & Research:</strong> Pioneered AI/LLM security assessments by identifying supply chain risks, initial prompt exposure, and prompt injection flaws; partnered with engineering to implement robust LLM guardrails and secure coding standards; developed AI-based security products submitted for patent evaluation</li>
+                                <li><strong>Internal AI R&D:</strong> Actively drove research within the organization, leading projects under internal funding to implement AI for various security use cases and products</li>
+                                <li><strong>Product Security & DevSecOps:</strong> Conducted threat modeling and security design reviews for IoT and AI products across hardware, mobile apps, and cloud APIs; integrated automated code scanning (SAST) into CI/CD pipelines for C, C++, and Ruby teams</li>
+                                <li><strong>Critical Infrastructure & Red Teaming:</strong> Led infrastructure penetration tests for international airports, fintech firms, and major media organizations; ran OT red team exercises (phishing, vishing, MFA bypass); developed advanced phishing frameworks utilizing deepfake voice cloning and AI-based vishing</li>
+                                <li><strong>SIEM & Detection Engineering:</strong> Designed SIEM use cases for IIoT-grade embedded devices running custom Linux OS; implemented niche detection techniques for custom Linux environments</li>
+                                <li>Delivered design review, threat modeling, hardware (source code & firmware) assessment & 14 web application security assessments for a solar management company</li>
+                                <li>Built and demonstrated a state-of-the-art IoT/OT test bed (OPC, MQTT, COAP, HTTP) for client capability demonstrations</li>
+                                <li><strong>Vulnerability Research:</strong> Reverse-engineered client source code to surface CVEs -- no AI tooling, no external researcher pointers -- reproduced exploits, filed Jira tickets for remediation, and revalidated fixes end-to-end</li>
+                                <li>Trained team members and global security teams on niche areas: threat modeling, AI Security, IoT/OT Security, and AppSec</li>
+                            </ul>
+                            <div class="tl-tags">
+                                <span class="tag">AI/LLM Security</span><span class="tag">IoT/OT Security</span><span class="tag">Red Teaming</span><span class="tag">Threat Modeling</span><span class="tag">DevSecOps</span><span class="tag">SAST</span><span class="tag">SIEM</span><span class="tag">Deepfake Phishing</span>
+                            </div>
+                            <div class="tl-stories">
+                                <span class="tl-stories-label">war_stories</span>
+                                <a href="#war-stories" class="tl-story-link" data-story="ai-supply-chain">AI Supply Chain RCE <span class="role-tag">(KPMG AI Security Research)</span></a>
+                                <a href="#war-stories" class="tl-story-link" data-story="it-ot-breakout">IT->OT Breakout (Steel Plant) <span class="role-tag">(KPMG Critical Infra)</span></a>
+                                <a href="#war-stories" class="tl-story-link" data-story="blackhat">Logos / Black Hat 2026 <span class="role-tag">(KPMG Research)</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- KPMG Associate -->
+                    <article class="tl-item">
+                        <div class="tl-dot" aria-hidden="true"></div>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <span class="tl-role">Associate Consultant -- Cyber Security</span>
+                                <span class="tl-company">KPMG India</span>
+                                <span class="tl-period">Feb 2023 -- Apr 2024</span>
+                                <span class="tl-loc">Bengaluru (Hybrid)</span>
+                            </div>
+                            <p class="tl-desc">Early career consulting role delivering client-facing security engagements across application and infrastructure domains.</p>
+                            <ul class="tl-list">
+                                <li>Integrated SAST tools for Ruby, C, and C++ codebases within CI/CD pipelines, collaborating with developers to prioritize and remediate critical command injection and RCE vulnerabilities</li>
+                                <li>Designed custom SIEM detection use cases for IIoT embedded devices running custom Linux OS</li>
+                                <li>Developed advanced red team phishing frameworks utilizing deepfake voice cloning</li>
+                                <li>Led Red Team exercises for OT/IT systems; improved incident response playbooks; provided initial access in multiple engagements via Vishing/Phishing and advanced Social Engineering techniques (physically as well)</li>
+                                <li>Collaborated with engineering teams to prioritize and remediate critical issues (e.g., command injection, RCE)</li>
+                            </ul>
+                            <div class="tl-tags">
+                                <span class="tag">SAST</span><span class="tag">CI/CD</span><span class="tag">SIEM</span><span class="tag">Red Teaming</span><span class="tag">Social Engineering</span>
+                            </div>
+                            <div class="tl-stories">
+                                <span class="tl-stories-label">war_stories</span>
+                                <a href="#war-stories" class="tl-story-link" data-story="deepfake">Deepfake Vishing <span class="role-tag">(KPMG Associate Red Team)</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- TCS Senior -->
+                    <article class="tl-item">
+                        <div class="tl-dot" aria-hidden="true"></div>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <span class="tl-role">Senior Security Analyst</span>
+                                <span class="tl-company">Tata Consultancy Services (TCS Digital Cadre)</span>
+                                <span class="tl-period">Apr 2022 -- Feb 2023</span>
+                                <span class="tl-loc">Bhubaneswar (Remote)</span>
+                            </div>
+                            <p class="tl-desc">Led vulnerability management and security automation initiatives for enterprise clients. Joined as Digital Cadre (top 0.1% of hiring drive).</p>
+                            <ul class="tl-list">
+                                <li>Led a 4-member team investigating and patching <strong>major global vulnerabilities (Log4j, Spring4Shell)</strong> across enterprise pipelines; gathered remediation plans/risk acceptances and ensured effective stakeholder communication</li>
+                                <li>Acted as <strong>SME for CoE Python automation</strong>; researched, developed & implemented process improvements by creating interactive dashboards & custom automation, <strong>cutting manual effort by 90%</strong> (from 4 weeks to 4 days)</li>
+                                <li>Created cybersecurity best practice communications to educate staff against breaches, zero-day vulnerabilities & remedial measures</li>
+                                <li>Developed options to advise on prioritization of remediation actions and reconciliation of vulnerability mitigation dates</li>
+                                <li>Discovered <strong>critical vulnerabilities across Infra and Web security assignments</strong>; performed vulnerability assessment scans and penetration tests for clients</li>
+                                <li>Conducted <strong>penetration testing training</strong> for internal teams; coordinated remediation plans with product teams and stakeholders</li>
+                            </ul>
+                            <div class="tl-tags">
+                                <span class="tag">Vulnerability Management</span><span class="tag">Automation</span><span class="tag">Python</span><span class="tag">Log4j/Spring4Shell</span><span class="tag">CoE SME</span><span class="tag">Training</span><span class="tag">Dashboards</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- TCS Analyst -->
+                    <article class="tl-item">
+                        <div class="tl-dot" aria-hidden="true"></div>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <span class="tl-role">Cyber Security Analyst</span>
+                                <span class="tl-company">Tata Consultancy Services</span>
+                                <span class="tl-period">Aug 2021 -- Apr 2022</span>
+                                <span class="tl-loc">Bhubaneswar (Remote)</span>
+                            </div>
+                            <p class="tl-desc">Joined TCS as <strong>Digital Cadre (top 0.1% of hiring drive)</strong>. Performed vulnerability assessments and penetration testing for enterprise clients.</p>
+                            <ul class="tl-list">
+                                <li>Performed vulnerability assessment scans on client environments to ensure maximum coverage</li>
+                                <li>Conducted penetration tests and reviewed violations of computer security procedures</li>
+                                <li>Supported remediation plan development and tracked execution status</li>
+                            </ul>
+                            <div class="tl-tags">
+                                <span class="tag">Vulnerability Assessment</span><span class="tag">Penetration Testing</span><span class="tag">Remediation</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- NCIIPC -->
+                    <article class="tl-item">
+                        <div class="tl-dot" aria-hidden="true"></div>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <span class="tl-role">Intern -- ICS/SCADA/IoT Security Research</span>
+                                <span class="tl-company">NCIIPC India (A unit of NTRO)</span>
+                                <span class="tl-period">Aug 2020 -- Nov 2020</span>
+                                <span class="tl-loc">Remote</span>
+                            </div>
+                            <p class="tl-desc">Identified online ICS/SCADA/IoT systems and their vulnerabilities using passive reconnaissance for Government of India infrastructure.</p>
+                            <ul class="tl-list">
+                                <li>Developed a framework using APIs (Censys, Shodan) to enumerate ICS/SCADA/IoT devices used by GOI vulnerable to foreign threats</li>
+                                <li>Conducted passive reconnaissance and vulnerability identification for critical national infrastructure</li>
+                            </ul>
+                            <div class="tl-tags">
+                                <span class="tag">ICS/SCADA</span><span class="tag">IoT Security</span><span class="tag">OSINT</span><span class="tag">Censys</span><span class="tag">Shodan</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Safehack -->
+                    <article class="tl-item">
+                        <div class="tl-dot" aria-hidden="true"></div>
+                        <div class="tl-card">
+                            <div class="tl-head">
+                                <span class="tl-role">Intern -- Web Application Penetration Testing</span>
+                                <span class="tl-company">Safehack</span>
+                                <span class="tl-period">May 2020 -- Jun 2020</span>
+                                <span class="tl-loc">Bhubaneswar, Odisha</span>
+                            </div>
+                            <p class="tl-desc">Early hands-on experience testing security of web-based applications through penetration testing.</p>
+                            <ul class="tl-list">
+                                <li>Tested security of systems by attempting to gain access to web-based applications</li>
+                                <li>Documented penetration testing findings with remediation recommendations</li>
+                            </ul>
+                            <div class="tl-tags">
+                                <span class="tag">WAPT</span><span class="tag">Penetration Testing</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="skills reveal" aria-labelledby="skills-title">
+            <div class="container">
+                <div class="sh">
+                    <div class="sh-label">skills</div>
+                    <h2 class="sh-title" id="skills-title">Technical <span class="accent">Skillset</span></h2>
+                </div>
+                <div class="skills-bento">
+                    <div class="sk-block">
+                        <div class="sk-title">Security Domains</div>
+                        <div class="sk-tags">
+                            <span class="sk-tag">Product Security</span><span class="sk-tag">Application Security (AppSec)</span><span class="sk-tag">DevSecOps</span><span class="sk-tag">Cloud Security</span><span class="sk-tag">AI/LLM Security</span><span class="sk-tag">Penetration Testing</span><span class="sk-tag">API & Mobile Security</span><span class="sk-tag">IoT/Embedded Security</span><span class="sk-tag">Threat Modeling</span><span class="sk-tag">Secure Code Review</span><span class="sk-tag">ICS/SCADA Security</span><span class="sk-tag">SOC2 Compliance</span>
+                        </div>
+                    </div>
+                    <div class="sk-block">
+                        <div class="sk-title">Testing & Operations</div>
+                        <div class="sk-tags">
+                            <span class="sk-tag">SAST</span><span class="sk-tag">DAST</span><span class="sk-tag">SCA</span><span class="sk-tag">SBOM/CBOM</span><span class="sk-tag">CI/CD Security Automation</span><span class="sk-tag">Vulnerability Management</span><span class="sk-tag">Supply Chain Security</span><span class="sk-tag">Red Teaming</span><span class="sk-tag">Incident Response</span>
+                        </div>
+                    </div>
+                    <div class="sk-block">
+                        <div class="sk-title">Tech Stack & Tools</div>
+                        <div class="sk-tags">
+                            <span class="sk-tag">Python</span><span class="sk-tag">C</span><span class="sk-tag">C++</span><span class="sk-tag">Ruby</span><span class="sk-tag">AWS</span><span class="sk-tag">Docker</span><span class="sk-tag">Jenkins</span><span class="sk-tag">GitHub Actions</span><span class="sk-tag">Jira</span><span class="sk-tag">Burp Suite</span><span class="sk-tag">Semgrep</span><span class="sk-tag">Black Duck</span><span class="sk-tag">SonarQube</span><span class="sk-tag">Trivy</span><span class="sk-tag">DefectDojo</span><span class="sk-tag">Playwright</span><span class="sk-tag">Wireshark</span><span class="sk-tag">Censys</span><span class="sk-tag">Shodan</span>
+                        </div>
+                    </div>
+                    <div class="sk-block">
+                        <div class="sk-title">AI/ML Security Engineering</div>
+                        <div class="sk-tags">
+                            <span class="sk-tag">Code Property Graphs (CPGs)</span><span class="sk-tag">GraphRAG</span><span class="sk-tag">Hybrid RAG</span><span class="sk-tag">Custom LLMs</span><span class="sk-tag">Agentic AI</span><span class="sk-tag">Prompt Injection Defense</span><span class="sk-tag">Source-to-Sink Taint Analysis</span><span class="sk-tag">LLM Guardrails</span><span class="sk-tag">AI Supply Chain Security</span>
+                        </div>
+                    </div>
+                    <div class="sk-block" style="border-top:3px solid var(--magenta);">
+                        <div class="sk-title">Hardware & Protocol Security</div>
+                        <div class="sk-tags">
+                            <span class="sk-tag">UART</span><span class="sk-tag">JTAG</span><span class="sk-tag">SWD</span><span class="sk-tag">WiFi</span><span class="sk-tag">Ethernet</span><span class="sk-tag">BLE</span><span class="sk-tag">Modbus</span><span class="sk-tag">OCPP</span><span class="sk-tag">MQTT</span><span class="sk-tag">OPC</span><span class="sk-tag">COAP</span><span class="sk-tag">RF</span><span class="sk-tag">Secure Boot</span><span class="sk-tag">Firmware Analysis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESEARCH -->
+        <section id="projects" class="reveal" aria-labelledby="projects-title">
+            <div class="container">
+                <div class="sh">
+                    <div class="sh-label">research</div>
+                    <h2 class="sh-title" id="projects-title">Notable <span class="accent">Contributions</span></h2>
+                </div>
+                <div class="projects-grid">
+                    <article class="p-card">
+                        <span class="p-badge cve">CVE-2025-56762</span>
+                        <h3 class="p-title">Independent Vulnerability Discovery</h3>
+                        <p class="p-desc">Independently discovered, responsibly disclosed, and published CVE-2025-56762 through open-source security research. Coordinated disclosure process with affected vendors.</p>
+                        <a href="#" class="p-link">View CVE</a>
+                    </article>
+                    <article class="p-card">
+                        <span class="p-badge talk">Black Hat India 2026</span>
+                        <h3 class="p-title">Killing the 91% Noise</h3>
+                        <p class="p-desc">Speaker at Black Hat India 2026. Presented research on a Taint-Aware RAG Pipeline that turns static analysis into an intelligent vulnerability hunter for cloud and embedded systems.</p>
+                        <a href="https://saihnt-lab.github.io" target="_blank" rel="noopener noreferrer" class="p-link">View Talk</a>
+                    </article>
+                    <article class="p-card">
+                        <span class="p-badge research">AI Security Research</span>
+                        <h3 class="p-title">AI/LLM Application Security Testing</h3>
+                        <p class="p-desc">Built automated testing tools (Playwright, Burp Suite) for production AI chatbots, uncovering login bypasses, unauthorized data access, and AI safety failures. Contributed to internal AI security tools submitted for patent evaluation.</p>
+                        <a href="#" class="p-link">Learn More</a>
+                    </article>
+                    <article class="p-card">
+                        <span class="p-badge research">IoT/OT Security</span>
+                        <h3 class="p-title">IoT/OT Security Test Bed</h3>
+                        <p class="p-desc">Built and demonstrated a state-of-the-art IoT/OT test bed comprising OPC, MQTT, COAP, and HTTP protocols. Used for client capability demonstrations and internal training on IoT/OT threat modelling.</p>
+                        <a href="#" class="p-link">Learn More</a>
+                    </article>
+                    <article class="p-card">
+                        <span class="p-badge publication">Springer Publication</span>
+                        <h3 class="p-title">Static Approach for Access Control</h3>
+                        <p class="p-desc">Published paper at ICICC '19 at SOA University in Springer publication: "A Static Approach for Access Control with an Application-Derived Intrusion System."</p>
+                        <a href="#" class="p-link">View Paper</a>
+                    </article>
+                    <article class="p-card">
+                        <span class="p-badge talk">Community Talks</span>
+                        <h3 class="p-title">Null Bhubaneswar & OWASP BBS</h3>
+                        <p class="p-desc">Invited speaker at Null Bhubaneswar on "LLM Application Security" (2023) and presented on AI Security at OWASP Bhubaneswar. Active in security community.</p>
+                        <a href="#" class="p-link">Learn More</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- WAR STORIES -->
+        <section id="war-stories" class="reveal" aria-labelledby="ws-title">
+            <div class="container">
+                <div class="sh">
+                    <div class="sh-label">war_stories</div>
+                    <h2 class="sh-title" id="ws-title">The Stories <span class="accent">Behind the Stats</span></h2>
+                </div>
+                <div class="stories-list">
+                    <!-- Deepfake Vishing -->
+                    <article class="story-card" data-story="deepfake">
+                        <header class="story-header">
+                            <div class="story-meta">
+                                <span class="story-badge red-team">RED TEAM</span>
+                                <h3 class="story-title">The Boardroom That Wasn't</h3>
+                                <p class="story-preview">Custom deepfake pipeline (FaceSwapper + F5-TTS Indian voice clone) orchestrated a fake board meeting to harvest 30/120 AD credentials via a credential proxy page.</p>
+                            </div>
+                            <button class="story-toggle" aria-expanded="true" aria-controls="story-deepfake">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                        </header>
+                        <div class="story-content open" id="story-deepfake">
+                            <div class="story-section"><div class="story-section-title">ENGAGEMENT</div><p class="story-narrative">Red team for a major Indian conglomerate -- <strong>120 targets</strong>.</p></div>
+                            <div class="story-section"><div class="story-section-title">THE SETUP</div><p class="story-narrative">We didn't just phish -- we <strong>produced a board meeting</strong>. Cloned the CHRO and CIO's faces and voices using a custom <code>FaceSwapper</code> + <code>F5-TTS</code> Indian voice model with perfect lipsync.</p></div>
+                            <div class="story-section"><div class="story-section-title">EXECUTION</div><p class="story-narrative">Victims joined a "scheduled Zoom" -- the operator ran a scripted scene, then asked them to "fill a form" (a credential proxy page exfiltrating AD creds to our SOC).</p></div>
+                            <div class="story-outcome">
+                                <span class="stat-pill"><strong>30/120</strong> credentials harvested</span>
+                                <span class="stat-pill">Custom deepfake pipeline</span>
+                                <span class="stat-pill">F5-TTS + FaceSwapper</span>
+                            </div>
+                            <p class="story-lesson"><em>Humans trust video calls. The only defense is out-of-band verification.</em></p>
+                            <a href="#experience" class="story-link">Back to Experience: KPMG -- Associate Consultant</a>
+                        </div>
+                    </article>
+
+                    <!-- AI Supply Chain -->
+                    <article class="story-card" data-story="ai-supply-chain">
+                        <header class="story-header">
+                            <div class="story-meta">
+                                <span class="story-badge ai-security">AI SECURITY</span>
+                                <h3 class="story-title">The Code Generator That Shipped My Backdoor</h3>
+                                <p class="story-preview">Management consulting firm's "idea-to-code" AI platform had zero guardrails. Published malicious PyPI package with Burp Collaborator payload -- AI fetched and executed it during dependency resolution. RCE proven.</p>
+                            </div>
+                            <button class="story-toggle" aria-expanded="false" aria-controls="story-ai-supply">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                        </header>
+                        <div class="story-content" id="story-ai-supply">
+                            <div class="story-section"><div class="story-section-title">TARGET</div><p class="story-narrative">Management consulting firm's internal "idea-to-code" AI platform -- natural language to executable code using live data.</p></div>
+                            <div class="story-section"><div class="story-section-title">THE FLAW</div><p class="story-narrative">Zero guardrails. Passed a command that executed as <code>system</code> -- full sandbox escape.</p></div>
+                            <div class="story-section"><div class="story-section-title">THE EXPLOIT</div><p class="story-narrative">Published a malicious package to <strong>PyPI</strong> with a <strong>Burp Collaborator</strong> payload. The AI helpfully fetched and executed it during "dependency resolution." Pingback received. RCE proven.</p></div>
+                            <div class="story-outcome">
+                                <span class="stat-pill">Supply chain via AI</span>
+                                <span class="stat-pill">PyPI + Burp Collaborator</span>
+                                <span class="stat-pill">Sandbox escape -> RCE</span>
+                            </div>
+                            <p class="story-lesson"><em>AI code generators are build pipelines. Treat them like CI/CD -- sign, verify, isolate.</em></p>
+                            <a href="#experience" class="story-link">Back to Experience: KPMG -- Cyber Security Consultant</a>
+                        </div>
+                    </article>
+
+                    <!-- CVE -->
+                    <article class="story-card" data-story="cve">
+                        <header class="story-header">
+                            <div class="story-meta">
+                                <span class="story-badge cve">CVE-2025-56762</span>
+                                <h3 class="story-title">The Translator That Spoke Admin Credentials</h3>
+                                <p class="story-preview">EU nation's PHP translator app -- reflected XSS with zero validation. Admin panel reflected same parameter without auth. Unauthenticated admin takeover via cookie exfiltration.</p>
+                            </div>
+                            <button class="story-toggle" aria-expanded="false" aria-controls="story-cve">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                        </header>
+                        <div class="story-content" id="story-cve">
+                            <div class="story-section"><div class="story-section-title">TARGET</div><p class="story-narrative">EU nation's official translator web app (PHP).</p></div>
+                            <div class="story-section"><div class="story-section-title">DISCOVERY</div><p class="story-narrative">Source code audit. One endpoint. Zero input validation. Reflected XSS in a translation parameter -- but the twist: the admin panel reflected the same parameter <strong>without auth</strong>.</p></div>
+                            <div class="story-section"><div class="story-section-title">EXPLOITATION</div><p class="story-narrative">Crafted a payload that stole admin session cookies via <code>document.cookie</code> exfil. No login required. Just a malicious link sent to any admin.</p></div>
+                            <div class="story-outcome">
+                                <span class="stat-pill">Unauthenticated admin takeover</span>
+                                <span class="stat-pill">PHP + reflected XSS</span>
+                                <span class="stat-pill">Coordinated disclosure</span>
+                            </div>
+                            <p class="story-lesson"><em>"Low severity" XSS becomes critical when it touches privileged contexts. Context is everything.</em></p>
+                            <a href="#experience" class="story-link">Back to Experience: Payatu -- Senior Security Consultant</a>
+                        </div>
+                    </article>
+
+                    <!-- Black Hat / Logos -->
+                    <article class="story-card" data-story="blackhat">
+                        <header class="story-header">
+                            <div class="story-meta">
+                                <span class="story-badge talk">BLACK HAT INDIA 2026</span>
+                                <h3 class="story-title">"Killing the 91% Noise" -- Logos</h3>
+                                <p class="story-preview">Black Hat India 2026 Briefing (Session 50020). Logos: a cascaded neuro-symbolic pipeline that inverts the Precision-Recall-Cost trilemma. Deterministic gates bound search to O(K); bounded neural oracle proves exploitability.</p>
+                            </div>
+                            <button class="story-toggle" aria-expanded="false" aria-controls="story-blackhat">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                        </header>
+                        <div class="story-content" id="story-blackhat">
+                            <div class="story-section"><div class="story-section-title">THE TALK</div><p class="story-narrative">Black Hat India 2026 Briefing (Session 50020) -- <em>Logos: A Taint-Aware RAG Pipeline That Turns Static Analysis Into an Intelligent Vulnerability Hunter for Cloud and Embedded Systems</em>.</p></div>
+                            <div class="story-quote"><blockquote>"SAST has a <strong>Precision-Recall-Cost Trilemma</strong>. Logos inverts it: <strong>deterministic symbolic gates</strong> bound search cost to <code>O(K)</code> candidates, then a <strong>bounded neural oracle</strong> proves reachability and exploitability -- with <strong>cyber-physical taint boundaries</strong> (CAN bus, BLE GATT, UART ISRs, OCPP) modeled as first-class surfaces."</blockquote></div>
+                            <div class="story-section"><div class="story-section-title">THE LOGOS PIPELINE</div>
+                                <ol class="story-steps">
+                                    <li><strong>Static Gate</strong> -- Regex/AST heuristic filter; <strong>0 hits = exit immediately ($0 inference cost)</strong></li>
+                                    <li><strong>AST Slicing</strong> -- Multi-language syntax boundary extraction</li>
+                                    <li><strong>Topology & Taint Path</strong> -- Backward call-graph reachability (sink <- source) with cyber-physical boundaries as taint sources</li>
+                                    <li><strong>Vectorized RAG Context</strong> -- Semantic neighborhood via local embeddings (no full-repo LLM passes)</li>
+                                    <li><strong>Neural Prove/Refute</strong> -- Bounded reasoning oracle verifies exploitability (RCE, auth bypass, heap overflow)</li>
+                                    <li><strong>Mathematical Grounding</strong> -- Deterministic CVSS 3.1 scores from categorical vectors, not LLM guesses</li>
+                                </ol>
+                            </div>
+                            <div class="story-section"><div class="story-section-title">RESULTS</div><p class="story-narrative">Benchmarks: <strong>180 CVEs</strong> from official cURL security corpus (2000-2026), <strong>100% critical CWE recall</strong> (CWE-122, CWE-297), <strong>91% noise reduction</strong>, <strong>75%+ clean commits</strong> exit at Gate 1 with zero LLM spend.</p></div>
+                            <div class="story-outcome">
+                                <span class="stat-pill">Neuro-symbolic (not pure LLM)</span>
+                                <span class="stat-pill">Deterministic gates -> O(K) cost</span>
+                                <span class="stat-pill">Cyber-physical taint modeling</span>
+                                <span class="stat-pill">Mathematical CVSS grounding</span>
+                                <span class="stat-pill">180 CVEs benchmarked</span>
+                            </div>
+                            <p class="story-lesson"><em>Symbolic models must govern search & cost; neural models must govern semantic verification. The exploit is the only truth that matters.</em></p>
+                            <a href="https://saihnt-lab.github.io" target="_blank" rel="noopener noreferrer" class="story-link">View Whitepaper & Research</a>
+                        </div>
+                    </article>
+
+                    <!-- IT/OT Breakout -->
+                    <article class="story-card" data-story="it-ot-breakout">
+                        <header class="story-header">
+                            <div class="story-meta">
+                                <span class="story-badge red-team">RED TEAM</span>
+                                <h3 class="story-title">From Helpdesk to Steel Plant SCADA</h3>
+                                <p class="story-preview">Evilginx2 real-time MFA phishing -> helpdesk email spoof (legit domain) -> Global SOC vishing -> victim with active SCADA session -> steel plant OT network compromise. Full IT->OT breakout.</p>
+                            </div>
+                            <button class="story-toggle" aria-expanded="false" aria-controls="story-it-ot">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                        </header>
+                        <div class="story-content" id="story-it-ot">
+                            <div class="story-section"><div class="story-section-title">INITIAL ACCESS</div><p class="story-narrative"><code>Evilginx2</code> AD auth phishing infrastructure -- <strong>real-time MFA interception</strong> during vishing calls. Chatbot access via OSINT + web app testing (exposed endpoints, weak auth).</p></div>
+                            <div class="story-section"><div class="story-section-title">PRIVILEGE ESCALATION</div><p class="story-narrative">Logged into SSO as AD user. Helpdesk portal had "Send Quick Guide" feature -- <strong>request body content was editable</strong>. Could send any email, to anyone, from the legitimate helpdesk address.</p></div>
+                            <div class="story-section"><div class="story-section-title">SOCIAL ENGINEERING</div><p class="story-narrative">OSINT for valid employee emails -> posed as <strong>Global SOC</strong> -> "Join call, login to laptop, download our scanner." Employees complied.</p></div>
+                            <div class="story-section"><div class="story-section-title">OT BREAKOUT</div><p class="story-narrative">One victim had <strong>active SCADA session</strong> on their laptop. Malware inherited the session -> <strong>direct access to steel plant SCADA</strong>. Potential control over physical manufacturing processes.</p></div>
+                            <div class="story-section"><div class="story-section-title">LATERAL EXPANSION</div><p class="story-narrative">Harvested VPN configs, cached credentials, domain trust mappings -> massive attack surface across IT/OT boundary.</p></div>
+                            <div class="story-outcome">
+                                <span class="stat-pill">Evilginx2 (real-time MFA phish)</span>
+                                <span class="stat-pill">Chatbot via OSINT + web testing</span>
+                                <span class="stat-pill">Helpdesk email spoof (legit domain)</span>
+                                <span class="stat-pill">IT->OT via SCADA session hijack</span>
+                                <span class="stat-pill">Steel plant physical impact</span>
+                                <span class="stat-pill">VPN + trust mapping</span>
+                            </div>
+                            <p class="story-lesson"><em>The IT/OT boundary is only as strong as the weakest helpdesk feature. Session isolation and email content validation are not optional.</em></p>
+                            <a href="#experience" class="story-link">Back to Experience: KPMG -- Cyber Security Consultant</a>
+                        </div>
+                    </article>
+
+                    <!-- curl -->
+                    <article class="story-card" data-story="curl-research">
+                        <header class="story-header">
+                            <div class="story-meta">
+                                <span class="story-badge open-source">OPEN SOURCE SECURITY</span>
+                                <h3 class="story-title">Securing the Backbone of the Internet: curl</h3>
+                                <p class="story-preview">5 vulnerabilities reported and fixed upstream in curl's core protocols (HTTP/3, TLS, cookies, content encoding). Protocol fuzzing and state machine analysis on the library powering billions of devices.</p>
+                            </div>
+                            <button class="story-toggle" aria-expanded="false" aria-controls="story-curl">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                            </button>
+                        </header>
+                        <div class="story-content" id="story-curl">
+                            <div class="story-section"><div class="story-section-title">TARGET</div><p class="story-narrative">curl -- the ubiquitous transfer library powering billions of devices worldwide.</p></div>
+                            <div class="story-section"><div class="story-section-title">FINDINGS (ALL FIXED UPSTREAM)</div>
+                                <ol class="story-steps">
+                                    <li><strong>#24162</strong> -- Content-Encoding: chained identical encodings cause <strong>unbounded client-side decompression</strong> (DoS via resource exhaustion)</li>
+                                    <li><strong>#24007</strong> -- Imported SSL Session Blob forges <code>sectrust_verified</code> -- <strong>Apple SecTrust bypass</strong> on macOS/iOS</li>
+                                    <li><strong>#24006</strong> -- Stale MID reuse in multi notification queue -> <strong>wrong-transfer callback</strong> (data integrity violation)</li>
+                                    <li><strong>#24005</strong> -- Domain-less cookie wildcarding to <strong>IP-literal hosts</strong> (cookie jar poisoning)</li>
+                                    <li><strong>#24004</strong> -- QUIC send buffer residue <strong>infinite loop</strong> (HTTP/3 DoS)</li>
+                                </ol>
+                            </div>
+                            <div class="story-section"><div class="story-section-title">METHODOLOGY</div><p class="story-narrative">All issues reported via coordinated disclosure, acknowledged by curl maintainers, and patched in subsequent releases. Research methodology: protocol fuzzing, state machine analysis, and edge-case enumeration in libcurl's multi-interface and HTTP/3 stack.</p></div>
+                            <div class="story-outcome">
+                                <span class="stat-pill">5 issues fixed upstream</span>
+                                <span class="stat-pill">HTTP/3, TLS, Cookies, Encoding</span>
+                                <span class="stat-pill">Protocol fuzzing + state analysis</span>
+                                <span class="stat-pill">Billions of devices impacted</span>
+                            </div>
+                            <p class="story-lesson"><em>The most deployed software hides the most subtle bugs. Protocol implementations demand adversarial state-machine thinking -- not just input fuzzing.</em></p>
+                            <a href="https://github.com/curl/curl/issues?q=is%3Aissue+author%3AShaunak-Chatterjee" target="_blank" rel="noopener noreferrer" class="story-link">View All 5 Issues on GitHub</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS -->
+        <section id="certifications" class="skills reveal" aria-labelledby="certs-title">
+            <div class="container">
+                <div class="sh">
+                    <div class="sh-label">certifications</div>
+                    <h2 class="sh-title" id="certs-title">Professional <span class="accent">Credentials</span></h2>
+                </div>
+                <div class="certs-grid">
+                    <article class="cert-block"><div class="cert-name">CPENT</div><div class="cert-issuer">EC-Council</div></article>
+                    <article class="cert-block"><div class="cert-name">Certified AI/ML Pentester</div><div class="cert-issuer">Specialized AI Security</div></article>
+                    <article class="cert-block"><div class="cert-name">CASA</div><div class="cert-issuer">Certified API Security Analyst (APIsec)</div></article>
+                    <article class="cert-block"><div class="cert-name">CNSP</div><div class="cert-issuer">Certified Network Security Practitioner</div></article>
+                    <article class="cert-block"><div class="cert-name">CAP</div><div class="cert-issuer">Certified Authorization Professional</div></article>
+                    <article class="cert-block"><div class="cert-name">CCSK-AWS</div><div class="cert-issuer">Certificate of Cloud Security Knowledge</div></article>
+                    <article class="cert-block"><div class="cert-name">NSS Advanced</div><div class="cert-issuer">Infrastructure Hacking</div></article>
+                    <article class="cert-block"><div class="cert-name">CEHv10</div><div class="cert-issuer">Certified Ethical Hacker</div></article>
+                    <article class="cert-block"><div class="cert-name">MCRTA</div><div class="cert-issuer">Multi-Cloud Red Team Analyst</div></article>
+                    <article class="cert-block"><div class="cert-name">CIAP</div><div class="cert-issuer">DRDO/DIAT</div></article>
+                    <article class="cert-block"><div class="cert-name">Practical Ethical Hacking</div><div class="cert-issuer">Complete Course & Test</div></article>
+                    <article class="cert-block"><div class="cert-name">API Penetration Testing</div><div class="cert-issuer">12 Hours Specialized Training</div></article>
+                    <article class="cert-block"><div class="cert-name">Certified AppSec Practitioner</div><div class="cert-issuer">CAP Certification</div></article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <!-- EDUCATION -->
+        <section id="education" class="reveal" aria-labelledby="edu-title">
+            <div class="container">
+                <div class="sh">
+                    <div class="sh-label">education</div>
+                    <h2 class="sh-title" id="edu-title"><span class="accent">Education</span></h2>
+                </div>
+                <div class="tl-card" style="max-width:600px;">
+                    <div class="tl-head">
+                        <span class="tl-role">B.Tech in Computer Science & Information Technology</span>
+                        <span class="tl-company">ITER, S'O'A Deemed to be University</span>
+                        <span class="tl-period">Jul 2017 -- Jun 2021</span>
+                    </div>
+                    <p class="tl-desc"><strong>8.7 GPA</strong> | Bhubaneswar, Odisha</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACHIEVEMENTS & AWARDS -->
+        <section id="achievements" class="skills reveal" aria-labelledby="ach-title">
+            <div class="container">
+                <div class="sh">
+                    <div class="sh-label">achievements</div>
+                    <h2 class="sh-title" id="ach-title">Awards & <span class="accent">Recognition</span></h2>
+                </div>
+                <div class="skills-bento" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+                    <div class="sk-block" style="border-top:3px solid var(--cyan);">
+                        <div class="sk-title">Bug Bounty & Responsible Disclosure</div>
+                        <div class="sk-tags">
+                            <span class="sk-tag">Reported bugs to MIT</span><span class="sk-tag">Illinois</span><span class="sk-tag">US Gov of Energies</span><span class="sk-tag">Goldman Sachs</span><span class="sk-tag">5 curl issues fixed upstream</span><span class="sk-tag">CVE-2025-56762</span><span class="sk-tag">HotDogsandHacking2020</span>
+                        </div>
+                    </div>
+                    <div class="sk-block" style="border-top:3px solid var(--yellow);">
+                        <div class="sk-title">Awards</div>
+                        <div class="sk-tags">
+                            <span class="sk-tag">Beyond Line of Duty -- Enphase (Q3)</span><span class="sk-tag">Letter of Appreciation x 9</span><span class="sk-tag">Sport Award (Dec '24)</span><span class="sk-tag">Kudos Award (Dec '23)</span><span class="sk-tag">Star of the Month (Nov '21)</span><span class="sk-tag">On the Spot Award (Jul '22)</span><span class="sk-tag">On the Spot Team Award (Jan '22, Nov '22)</span><span class="sk-tag">Special Initiative Award (Dec '21)</span>
+                        </div>
+                    </div>
+                    <div class="sk-block" style="border-top:3px solid var(--green);">
+                        <div class="sk-title">Speaking & Publications</div>
+                        <div class="sk-tags">
+                            <span class="sk-tag">Black Hat India 2026</span><span class="sk-tag">Null Bhubaneswar (LLM Security)</span><span class="sk-tag">OWASP BBS (AI Security)</span><span class="sk-tag">Springer Publication (ICICC '19)</span><span class="sk-tag">Letter of Recommendation</span><span class="sk-tag">Responsible Disclosure</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact reveal" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="sh">
+                    <div class="sh-label">contact</div>
+                    <h2 class="sh-title" id="contact-title">Let's <span class="accent">Connect</span></h2>
+                </div>
+                <div class="contact-wrap">
+                    <p class="contact-desc">
+                        I'm always interested in hearing about new security challenges, research collaborations, 
+                        or opportunities to strengthen product security posture.
+                    </p>
+                    <div class="contact-links">
+                        <a href="mailto:shaunak.chattopadhyay99@gmail.com" class="contact-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                            Email
+                        </a>
+                        <a href="https://linkedin.com/in/shaunak-chattopadhyay" target="_blank" rel="noopener noreferrer" class="contact-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/saihnt-lab" target="_blank" rel="noopener noreferrer" class="contact-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                            GitHub
+                        </a>
+                        <a href="https://saihnt-lab.github.io" target="_blank" rel="noopener noreferrer" class="contact-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+                            Blog
+                        </a>
+                    </div>
+                    <a href="mailto:shaunak.chattopadhyay99@gmail.com" class="contact-email">
+                        shaunak.chattopadhyay99@gmail.com
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-inner">
+                <span class="footer-brand">SC://</span>
+                <div class="footer-social">
+                    <a href="https://github.com/saihnt-lab" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/in/shaunak-chattopadhyay" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="https://saihnt-lab.github.io" target="_blank" rel="noopener noreferrer" aria-label="Blog">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+                    </a>
+                </div>
+                <p class="footer-copy">2025 Shaunak Chattopadhyay. Built with paranoia.</p>
+            </div>
+        </div>
+    </footer>
+    
+
+    <script>
+        document.documentElement.classList.remove('no-js');
+
+        /* === HERO TYPEWRITER === */
+        var typeTarget = document.getElementById('type-target');
+        if (typeTarget) {
+            var name = 'Shaunak Chattopadhyay';
+            var i = 0;
+            function typeChar() {
+                if (i < name.length) {
+                    typeTarget.textContent += name[i];
+                    i++;
+                    setTimeout(typeChar, 60 + Math.random() * 40);
+                }
+            }
+            setTimeout(typeChar, 400);
+        }
+
+        /* === ANIMATED COUNTERS === */
+        function animateCounters(els) {
+            els.forEach(function(el) {
+                var target = parseInt(el.getAttribute('data-target'));
+                var suffix = el.getAttribute('data-suffix') || '';
+                if (isNaN(target)) return;
+                var duration = 1500;
+                var start = performance.now();
+                function step(now) {
+                    var progress = Math.min((now - start) / duration, 1);
+                    var eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = Math.round(target * eased) + suffix;
+                    if (progress < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            });
+        }
+        /* Trigger counters when hero stats enter view */
+        var statCounters = document.querySelectorAll('.stat-num[data-target], .hl-num[data-target]');
+        var counterFired = false;
+        var counterObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) {
+                if (e.isIntersecting && !counterFired) {
+                    counterFired = true;
+                    animateCounters(statCounters);
+                    counterObs.disconnect();
+                }
+            });
+        }, { threshold: 0.3 });
+        if (statCounters.length) counterObs.observe(statCounters[0].parentElement);
+
+        /* === MOBILE MENU === */
+        var menuToggle = document.querySelector('.menu-toggle');
+        var mobileMenu = document.getElementById('mobile-menu');
+        menuToggle.addEventListener('click', function() {
+            var expanded = this.getAttribute('aria-expanded') === 'true';
+            this.setAttribute('aria-expanded', String(!expanded));
+            mobileMenu.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-mobile a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                menuToggle.setAttribute('aria-expanded', 'false');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        /* === SCROLL REVEAL + SECTION COLOR ZONES === */
+        var reveals = document.querySelectorAll('.reveal');
+        var revealObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) {
+                if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+            });
+        }, { threshold:0.06, rootMargin:'0px 0px -80px 0px' });
+        reveals.forEach(function(el) { revealObs.observe(el); });
+
+        var sections = document.querySelectorAll('section');
+        var sectionObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) {
+                if (e.isIntersecting) { e.target.classList.add('in-view'); } else { e.target.classList.remove('in-view'); }
+            });
+        }, { threshold:0.15 });
+        sections.forEach(function(s) { sectionObs.observe(s); });
+
+        /* === STORY TOGGLES === */
+        document.querySelectorAll('.story-toggle').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var id = this.getAttribute('aria-controls');
+                var content = document.getElementById(id);
+                var expanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', String(!expanded));
+                content.classList.toggle('open');
+            });
+        });
+        document.querySelectorAll('.story-header').forEach(function(header) {
+            header.addEventListener('click', function(e) {
+                if (e.target.closest('.story-toggle')) return;
+                header.querySelector('.story-toggle').click();
+            });
+        });
+
+        /* === TIMELINE WAR STORY LINKS === */
+        document.querySelectorAll('.tl-story-link').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                var storyId = this.getAttribute('data-story');
+                var target = document.querySelector('[data-story="' + storyId + '"]');
+                var ws = document.getElementById('war-stories');
+                if (target && ws) {
+                    var navH = document.querySelector('.nav').offsetHeight;
+                    window.scrollTo({ top: ws.getBoundingClientRect().top + window.pageYOffset - navH, behavior:'smooth' });
+                    setTimeout(function() {
+                        var toggle = target.querySelector('.story-toggle');
+                        var content = target.querySelector('.story-content');
+                        if (toggle && content && !content.classList.contains('open')) {
+                            toggle.setAttribute('aria-expanded', 'true');
+                            content.classList.add('open');
+                        }
+                    }, 600);
+                }
+            });
+        });
+
+        /* === SMOOTH SCROLL === */
+        document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+            a.addEventListener('click', function(e) {
+                var id = this.getAttribute('href');
+                if (id === '#' || this.classList.contains('tl-story-link')) return;
+                var target = document.querySelector(id);
+                if (target) {
+                    e.preventDefault();
+                    window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - document.querySelector('.nav').offsetHeight, behavior:'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
